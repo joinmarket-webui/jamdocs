@@ -148,7 +148,7 @@ this heuristic.
 The coinbase transaction, also called a generation transaction, is the first
 [transaction](#transaction) in every block. The miner who creates the block adds
 it. It doesn't spend any earlier output. Instead, it creates new [sats](#sats)
-and collects the block reward: the block subsidy plus the fees paid by the other
+and can collect the block reward: the block subsidy plus the fees paid by the other
 transactions in the block. Strictly speaking, "the coinbase" is the content of
 this transaction's input, which can hold arbitrary data.
 
