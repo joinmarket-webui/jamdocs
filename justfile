@@ -7,8 +7,8 @@ set dotenv-required
 
 project_dir := justfile_directory()
 
-regtest_bitcoin_container_name := 'jam_docker_bitcoind'
-regtest_bitcoin_container_rpcport := '43782'
+venv_dir := project_dir / '.venv'
+venv_bin := venv_dir / 'bin'
 
 # print available targets
 [group("project-agnostic")]
@@ -27,20 +27,27 @@ system-info:
     @echo "os: {{os()}}"
     @echo "os family: {{os_family()}}"
 
-
+# create a local python virtualenv (if missing)
 [group("mkdocs")]
-install:
-    pip install mkdocs
-    pip install mkdocs-material
+venv:
+    @test -x {{venv_bin}}/python || python3 -m venv {{venv_dir}}
 
+# install mkdocs and dependencies into the local virtualenv
 [group("mkdocs")]
-update:
-    pip install -U mkdocs
+install: venv
+    {{venv_bin}}/pip install mkdocs mkdocs-material
 
+# update mkdocs and dependencies in the local virtualenv
+[group("mkdocs")]
+update: venv
+    {{venv_bin}}/pip install -U mkdocs mkdocs-material
+
+# serve the docs locally with live reload
 [group("mkdocs")]
 serve:
-    mkdocs serve
+    {{venv_bin}}/mkdocs serve
 
+# build the static site into ./site
 [group("mkdocs")]
 build:
-    mkdocs build
+    {{venv_bin}}/mkdocs build
