@@ -1,21 +1,11 @@
-# Jam Docs | [https://joinmarket-webui.github.io/jamdocs](https://joinmarket-webui.github.io/jamdocs)
+# Jam Docs
 
-Documentation for [Jam](https://https://joinmarket-webui.github.io/jamdocs). Built using mkdocs material theme.
+Documentation for [Jam](https://github.com/joinmarket-webui/jam), published at [joinmarket-webui.github.io/jamdocs](https://joinmarket-webui.github.io/jamdocs).
 
-### Install
-```
-pip install mkdocs
-pip install mkdocs-material
-```
-
-### Run
-```
-mkdocs serve
-```
-
-### Build
-```
-mkdocs build
+```sh
+just install  # set up mkdocs in .venv
+just serve    # preview at http://127.0.0.1:8000
+just check    # strict build, as in CI
 ```
 
 ## License
