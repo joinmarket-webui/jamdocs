@@ -85,13 +85,13 @@ Wallet cannot be created/opened, it is locked.
     Make sure that you have **written down your wallet seed** before executing
     *any* command
 
-Make sure that no other process is using the wallet, e.g. a second instance of
-`jmwalletd`, and that the wallet file is readable by the user running
-`jmwalletd`. [Check the logs](#how-do-i-view-the-log-file) for details.
+Please make sure that:
 
-If you run the [standalone docker image](/software/installation/#with-docker-image),
-you can start it with `REMOVE_LOCK_FILES=true` to remove leftover lock files
-from an unclean shutdown.
+- No other process is using the wallet, e.g. a second instance of `jmwalletd`
+  or a second docker container using the same data volume.
+- The wallet file is readable and writable by the user running `jmwalletd`.
+
+[Check the logs](#how-do-i-view-the-log-file) for details.
 
 ### Why is my collaborative transaction taking so long?
 
@@ -136,7 +136,7 @@ it is always a good idea to inspect the log files for warning and error messages
 ### How do I view the log file?
 
 You can view the logs of the wallet daemon inside the app
-(See Settings > Show logs).
+(See Settings > Show logs). This requires an unlocked wallet.
 
 If you run the `standalone-ng` docker image yourself, you can find all log
 files inside the container in directory `/var/log/jam-ng/`, with one
@@ -226,7 +226,11 @@ including how to recover fidelity bonds.
 It is not possible to remove a wallet in the GUI.
 
 A wallet can be removed by manually deleting the wallet file in the `wallets`
-directory of JoinMarket NG's data directory (e.g. `~/.joinmarket-ng/wallets/`).
+directory of JoinMarket NG's data directory:
+
+- native installation: `~/.joinmarket-ng/wallets/` of the user running `jmwalletd`
+- `standalone-ng` docker image: `/root/.joinmarket-ng/wallets/` inside the
+  container (stored in the mounted data volume, e.g. `jmdatadir`)
 
 !!! warning
     Don't do this without having your backup.
@@ -272,9 +276,11 @@ collaborative transactions are not restored from the seed.
 
 ### Which Bitcoin Core versions are supported?
 
-JoinMarket NG uses Bitcoin Core descriptor wallets and requires Bitcoin Core
-`v24` or later, including `v30` and newer. Bitcoin Core needs to have wallet
-support enabled (i.e. do not run it with `disablewallet=1`).
+When using Bitcoin Core as its backend, JoinMarket NG uses descriptor wallets
+and requires Bitcoin Core `v24` or later, including `v30` and newer. Bitcoin
+Core needs to have wallet support enabled (i.e. do not run it with
+`disablewallet=1`). Alternatively, JoinMarket NG can use a Neutrino service
+instead of Bitcoin Core.
 
 Unlike the old JoinMarket backend, no legacy (BerkeleyDB) wallet is needed, so
 the `deprecatedrpc=create_bdb` setting in `bitcoin.conf` is no longer required.
