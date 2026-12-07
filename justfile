@@ -51,3 +51,8 @@ serve:
 [group("mkdocs")]
 build:
     {{venv_bin}}/mkdocs build
+
+# build the docs in strict mode (fail on warnings)
+[group("mkdocs")]
+check:
+    {{venv_bin}}/mkdocs build --strict
