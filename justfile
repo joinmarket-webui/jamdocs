@@ -1,10 +1,5 @@
 # This justfile requires https://github.com/casey/just
 
-# Load environment variables from `.env` file.
-set dotenv-load
-# Fail the script if the env file is not found.
-set dotenv-required
-
 project_dir := justfile_directory()
 
 venv_dir := project_dir / '.venv'
@@ -35,12 +30,12 @@ venv:
 # install mkdocs and dependencies into the local virtualenv
 [group("mkdocs")]
 install: venv
-    {{venv_bin}}/pip install mkdocs mkdocs-material
+    {{venv_bin}}/pip install -r requirements.txt
 
-# update mkdocs and dependencies in the local virtualenv
+# upgrade mkdocs and dependencies and re-pin them in requirements.txt
 [group("mkdocs")]
 update: venv
-    {{venv_bin}}/pip install -U mkdocs mkdocs-material
+    {{venv_bin}}/pip install -U mkdocs mkdocs-material && {{venv_bin}}/pip freeze | grep -E "^mkdocs(-material)?==" > requirements.txt
 
 # serve the docs locally with live reload
 [group("mkdocs")]
