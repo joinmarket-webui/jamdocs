@@ -86,8 +86,8 @@ All fees are denominated in [sats][sats]. Use one of the tools below to convert 
 
 ---
 
-See also "a note on fees" from the JoinMarket documentation.
+See also "fees and safety" from the JoinMarket NG documentation.
 
-[:octicons-arrow-right-24: A Note on Fees][fee-note]
+[:octicons-arrow-right-24: Fees and Safety][fee-note]
 
-[fee-note]: https://github.com/JoinMarket-Org/joinmarket-clientserver/blob/master/docs/tumblerguide.md#a-note-on-fees
+[fee-note]: https://github.com/joinmarket-ng/joinmarket-ng/blob/main/docs/README-tumbler.md#fees-and-safety

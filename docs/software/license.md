@@ -8,7 +8,7 @@ Both Jam and JoinMarket NG are released under free and open-source software lice
 
 ## Jam
 
-Jam and is licensed under the [MIT License](https://mit-license.org).
+Jam is licensed under the [MIT License](https://mit-license.org).
 The Jam documentation is licensed under the [GNU FDL](https://www.gnu.org/licenses/fdl-1.3.en.html).
 
 - Jam [LICENSE](https://github.com/joinmarket-webui/jam/blob/master/LICENSE)

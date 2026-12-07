@@ -4,7 +4,7 @@ Jam is an interface for JoinMarket[^jm], a special kind of bitcoin software that
 focuses on privacy and security. The goal of Jam is to make it easier to improve
 the financial privacy of yourself and others.
 
-[^jm]: Jam and JoinMarket are separate projects. For more information on JoinMarket, see the [JoinMarket GitHub Page](https://github.com/JoinMarket-Org/joinmarket-clientserver)
+[^jm]: Jam and JoinMarket NG are separate projects. For more information on JoinMarket NG, see the [JoinMarket NG GitHub Page](https://github.com/joinmarket-ng/joinmarket-ng)
 
 !!! warning
     Both Jam and its documentation are a work in progress. We are writing
