@@ -20,8 +20,9 @@ and thus more easily accessible for more people.
 
 ## About JoinMarket
 
-[JoinMarket][jmng] is a special kind of software that is aimed at improving the privacy
-and fungibility of bitcoin transactions. The main way to improve privacy and
+JoinMarket is a special kind of software that is aimed at improving the privacy
+and fungibility of bitcoin transactions. Jam uses [JoinMarket NG][jmng], a
+newer implementation of the JoinMarket protocol, as its backend. The main way to improve privacy and
 fungibility on-chain is via collaborative transactions.
 
 [jmng]: https://github.com/joinmarket-ng/joinmarket-ng

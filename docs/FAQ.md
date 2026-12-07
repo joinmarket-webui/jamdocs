@@ -28,10 +28,10 @@ market price. If your offer is competitive and is still ignored, make sure to
 create a [Fidelity Bond][glossary], which signals that you are a serious market
 participant and not a malicious entity.
 
-See also "[a few words about incentives][jm-incentives]" from the JoinMarket
+See also "[Set your fees][jm-maker-fees]" from the JoinMarket NG
 documentation.
 
-[jm-incentives]: https://github.com/JoinMarket-Org/joinmarket-clientserver/blob/master/docs/YIELDGENERATOR.md#a-few-words-about-incentives
+[jm-maker-fees]: https://github.com/joinmarket-ng/joinmarket-ng/blob/main/docs/README-maker.md#set-your-fees
 
 ### How high are the fees that I do have to pay?
 
@@ -75,30 +75,32 @@ PayJoin support is on the roadmap.
 
 ### I'm getting an error when trying to open the wallet
 
-The following error can pop up in case JoinMarket didnt't shut down cleanly:
+The following error means that JoinMarket NG could not open the wallet file:
 
 ```
-wallet.jmdat cannot be created/opened, it is locked.
+Wallet cannot be created/opened, it is locked.
 ```
 
 !!! warning
     Make sure that you have **written down your wallet seed** before executing
     *any* command
 
-You can resolve this by manually deleting the wallet `.lock` file as explained
-in [issue #173][lockfile-issue].
+Make sure that no other process is using the wallet, e.g. a second instance of
+`jmwalletd`, and that the wallet file is readable by the user running
+`jmwalletd`. [Check the logs](#how-do-i-view-the-log-file) for details.
 
-
-[lockfile-issue]: https://github.com/joinmarket-webui/jam/issues/173#issuecomment-1069086553
+If you run the [standalone docker image](/software/installation/#with-docker-image),
+you can start it with `REMOVE_LOCK_FILES=true` to remove leftover lock files
+from an unclean shutdown.
 
 ### Why is my collaborative transaction taking so long?
 
 This can have multiple reasons. Tor or general network connection issues,
-participants not responding in a timely manner, missing requirements to
-source commitments ([see the docs][sourcing-commitments]), period of slow
+participants not responding in a timely manner, no coin eligible to source
+commitments ([see the docs][sourcing-commitments]), period of slow
 block production, unexpected increase of transaction fees, etc.
 
-[sourcing-commitments]: https://github.com/JoinMarket-Org/joinmarket-clientserver/blob/v0.9.7/docs/SOURCING-COMMITMENTS.md
+[sourcing-commitments]: https://github.com/joinmarket-ng/joinmarket-ng/blob/main/docs/troubleshooting.md#insufficient-funds-or-no-eligible-podle-utxo
 
 For a better assessment, the following can be taken as a guideline:
 
@@ -133,21 +135,25 @@ it is always a good idea to inspect the log files for warning and error messages
 
 ### How do I view the log file?
 
-If you are running Jam with one of the supported integrations (RaspiBlitz,
-Start9, Umbrel, etc.) chances are you can view the logs inside the app
+You can view the logs of the wallet daemon inside the app
 (See Settings > Show logs).
 
-If the option is not displayed, or if you run the `standalone` docker image
-yourself, you can find all log files inside the container in directory 
-`/var/log/jam/`. See `jmwalletd_stdout.log` or `jmwalletd_stderr.log` for 
-problems with Jam.
+If you run the `standalone-ng` docker image yourself, you can find all log
+files inside the container in directory `/var/log/jam-ng/`, with one
+subdirectory per service: `jmwalletd`, `obwatcher` and `tor`. See the
+`jmwalletd` logs for problems with Jam.
 
-e.g. `tail -n 200 -f /var/log/jam/jmwalletd_stdout.log`
+e.g. `tail -n 200 -f /var/log/jam-ng/jmwalletd/current`
 
-If you run JoinMarket natively, you can find the logs files inside the `logs`
-folder of JoinMarket's working directory (e.g. `/home/<user>/.joinmarket/logs`)
+If you run JoinMarket NG natively as a system service, use `journalctl`
+(see [installation](/software/installation/#tail-the-logs-of-the-services)).
 
-e.g. `tail -n 200 -f /home/user/.joinmarket/logs/jmwalletd_logs.log`
+e.g. `sudo journalctl -fu jmwalletd.service`
+
+To get more detailed logs, increase the log level as described in the
+JoinMarket NG [logging configuration][jm-logging].
+
+[jm-logging]: https://github.com/joinmarket-ng/joinmarket-ng/blob/main/docs/technical/configuration.md#logging
 
 ### How to resolve "No connection to gateway"?
 
@@ -188,61 +194,39 @@ If you can't see your own offer after a few minutes, only then there may be a pr
 
 ### Can I import an existing wallet?
 
-Yes, importing an existing wallet can be done via the web interface since [Jam `v0.1.6`][jam-v0-1-6]
-using the button labeled "Import existing wallet" on the starting page.
-Make sure you are running [JoinMarket `v0.9.10`][jm-v0-9-10] or later.
+Yes, an existing wallet can be imported via the web interface using the button
+labeled "Import existing wallet" on the starting page. Enter the wallet's
+recovery phrase (seed) and, if it has one, its BIP39 passphrase.
 
-[jam-v0-1-6]: https://github.com/joinmarket-webui/jam/releases/tag/v0.1.6
-[jm-v0-9-10]: https://github.com/JoinMarket-Org/joinmarket-clientserver/releases/tag/v0.9.10
+### Can I use my wallet from the old JoinMarket backend?
 
-### How to import an existing wallet via the command line?
+Not the wallet file. Jam uses JoinMarket NG as its backend, and the
+`wallet.jmdat` file of the old backend (joinmarket-clientserver) uses a
+different, incompatible format. Do not copy or rename it to make it appear
+compatible.
 
-If you are running a JoinMarket version lower than `v0.9.10` or if you are a command line maximalist, follow these steps:
+Instead, [import the wallet](#can-i-import-an-existing-wallet) with its
+recovery phrase (seed) and its BIP39 passphrase (called "mnemonic extension" in
+the old backend), if it has one.
 
-- Log into the host machine, e.g. with `ssh` (see an example for Umbrel below)
-- Navigate to JoinMarket's root directory
-- Invoke the recover mechansim of the `wallet-tool.py` script
+!!! warning
+    Stop the old backend before importing. Do not operate the old and the
+    imported wallet at the same time.
 
-```sh
-. jmvenv/bin/activate # if virtual environment is enabled
-python3 scripts/wallet-tool.py recover --gap-limit=200 --recoversync
-```
+The seed does not restore labels, frozen coins or the history of your previous
+collaborative transactions. After importing, compare addresses and the balances
+of all jars with the old wallet. Keep the backup of your old wallet. See the
+JoinMarket NG guide on [recovery and migration][jm-recover] for details,
+including how to recover fidelity bonds.
 
-- Answer questions (provide seed phrase, etc.). Make sure that you put ".jmdat" 
-at the end of the name for the wallet, otherwise it won't be displayed in Jam.
-Answer the question for support of fidelity bonds with "y" (yes).
-
-```
-root@821939a90a7c:/src# python3 scripts/wallet-tool.py recover --gap-limit=200 --recoversync
-User data location: /root/.joinmarket/
-Input mnemonic recovery phrase: zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo wrong
-Input mnemonic extension, leave blank if there isnt one: 
-Enter new passphrase to encrypt wallet: 
-Reenter new passphrase to encrypt wallet: 
-Input wallet file name (default: wallet.jmdat): recover.jmdat
-Would you like this wallet to support fidelity bonds? write 'n' if you don't know what this is (y/n): y
-Write down this wallet recovery mnemonic
-
-zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo wrong
-
-Recovered wallet OK
-```
-
-- All done.
-
-Here is an example of how you'd get into the Jam container on Umbrel:
-
-- Log into your umbrel with `ssh umbrel@umbrel.local`
-- Move into the jam container with `docker exec -it jam_web_1 bash`
-- Navigate to JoinMarket's root directory with `cd /src`
-- Now follow the import procedure as explained above
-- Leave the command line with `exit` (multiple times)
+[jm-recover]: https://github.com/joinmarket-ng/joinmarket-ng/blob/main/docs/recover-wallet.md
 
 ### How can I delete/remove a wallet?
 
 It is not possible to remove a wallet in the GUI.
 
-A wallet can be removed by manually deleting the wallet file.
+A wallet can be removed by manually deleting the wallet file in the `wallets`
+directory of JoinMarket NG's data directory (e.g. `~/.joinmarket-ng/wallets/`).
 
 !!! warning
     Don't do this without having your backup.
@@ -273,69 +257,28 @@ Which fee rate to use to get confirmed in the desired timeframe has to be calcul
 
 Yes, it is possible to use Jam on testing networks.
 It is recommended to use Regtest or Signet.
-How to do this depends on how you are running Jam, as Bitcoin Core and JoinMarket need to be configured to use the test network.
+How to do this depends on how you are running Jam, as Bitcoin Core and JoinMarket NG need to be configured to use the test network
+(see the `network` setting in the `[network_config]` section of JoinMarket NG's `config.toml`).
 After that, Jam will automatically "switch" too.
 
 ### How can I see the transaction history?
 
-Jam does not display a transaction history, as the JoinMarket RPC currently does not support it.
+Jam displays the transaction history of a wallet on the main wallet page.
 
-To see the transaction history of a wallet, the JoinMarket `wallet-tool` can be used, using the command line.
-Find [more info in the JoinMarket documentation](https://github.com/JoinMarket-Org/joinmarket-clientserver/blob/v0.9.11/docs/USAGE.md#wallet-history).
-
-It is also possible to use other wallet software, but be aware of the risks (xpub leak when not usig your own node) and preferably use a watch-only wallet.
+Keep in mind that the history of an [imported wallet](#can-i-use-my-wallet-from-the-old-joinmarket-backend)
+only contains what can be found on-chain: labels and the records of previous
+collaborative transactions are not restored from the seed.
 
 
 ### Which Bitcoin Core versions are supported?
 
-!!! warning
-    JoinMarket <=`v0.9.11` __does not support__ Bitcoin Core >=`v30`.
+JoinMarket NG uses Bitcoin Core descriptor wallets and requires Bitcoin Core
+`v24` or later, including `v30` and newer. Bitcoin Core needs to have wallet
+support enabled (i.e. do not run it with `disablewallet=1`).
 
-JoinMarket is compatible with Bitcoin Core releases up to `v29`. 
-Beginning with Bitcoin Core `v26`, [a special config property (`deprecatedrpc=create_bdb`) needs to be enabled](#jam-doesnt-work-anymore-after-updating-bitcoin-core-to-v260) to for full functionality. JoinMarket `v0.9.11` does not support Bitcoin Core `v30`; users should continue running `v29` or earlier until `v30` support is added.
+Unlike the old JoinMarket backend, no legacy (BerkeleyDB) wallet is needed, so
+the `deprecatedrpc=create_bdb` setting in `bitcoin.conf` is no longer required.
 
-!!! hint
+See the JoinMarket NG [backend setup][jm-setup] for details.
 
-    BerkeleyDB (BDB) wallet support was removed in Bitcoin Core `v30`.
-    This leads to issues for JoinMarket and thus also Jam.
-    The problem should be fixed [once JoinMarket is supporting Bitcoin Core descriptor wallets](https://github.com/JoinMarket-Org/joinmarket-clientserver/pull/1775). A release is not yet published at the time of writing (2025-10-15).
-
-
-### Jam doesn't work anymore after updating Bitcoin Core to v26.0?
-
-BerkeleyDB (BDB) wallet creation was deprecated in Bitcoin Core v26.0 which is needed for JoinMarket <=`v0.9.11`.
-
-_For now, the fix is to add `deprecatedrpc=create_bdb` to your bitcoin.conf file._
-
-<details>
-<summary>Step-by-step instructions on how to do this on Umbrel</summary>
-<br>
-
-1. Open the terminal and login to your node using ssh:
-
-`ssh umbrel@umbrel.local`
-<br>
-
-2. Enter your password (same password as when you use the browser).
-<br>
-
-3. Enter command to edit your bitcoin.conf file:
-
-`nano /mnt/data/umbrel/bitcoin/bitcoin.conf`
-<br>
-
-4. Add the following line to the config file
-
-`deprecatedrpc=create_bdb`
-<br>
-
-5. Save and exit the editing of the file, by pressing the following keystroke combo:
-
-`ctrl x` (to save), then `y` (to exit)
-<br>
-
-</details>
-
-Restart and then it should work as the new config is now active.
-
-Or use a lower version than Bitcoin Core v26.0.
+[jm-setup]: https://github.com/joinmarket-ng/joinmarket-ng/blob/main/docs/setup.md#configure-backend

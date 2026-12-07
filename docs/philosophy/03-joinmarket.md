@@ -34,13 +34,16 @@ a financial entity. Only the users are making money. JoinMarket is not.
 
 [:octicons-arrow-right-24: Glossary][glossary]
 
-JoinMarket is a tried and tested CoinJoin implementation, having been actively
+JoinMarket is a tried and tested CoinJoin protocol, having been actively
 used on Bitcoin's mainnet since 2015.[^jmwiki] Because of its lack of a
 centralised coordinator, it works a bit differently than other CoinJoin
 implementations.[^btcmedia] You can read about the details of JoinMarket's
-design in the [high-level
+design in the original [high-level
 design](https://github.com/JoinMarket-Org/JoinMarket-Docs/blob/master/High-level-design.md)
 document of the JoinMarket docs.
+
+Jam uses [JoinMarket NG][jmng] as its backend, a newer implementation of the
+JoinMarket protocol that is compatible with the existing JoinMarket network.
 
 [^jmwiki]: See the Bitcoin Wiki for [https://en.bitcoin.it/wiki/JoinMarket](https://en.bitcoin.it/wiki/JoinMarket)
 [^btcmedia]: *Shinobi*, 2021 [JoinMarket Vs. ZeroLink](https://archive.ph/2r2mD)
@@ -61,3 +64,4 @@ historically, a bit difficult to set up and use. We hope that the efforts around
 [installation]: /software/installation
 [maker]: ../glossary.md#maker
 [glossary]: ../glossary.md
+[jmng]: https://github.com/joinmarket-ng/joinmarket-ng
