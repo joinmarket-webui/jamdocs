@@ -267,13 +267,14 @@ After that, Jam will automatically "switch" too.
 
 ### How can I see the transaction history?
 
-Transaction history is a preview feature. In a build with **Feature Preview**
-available, go to **Settings → Feature Preview** and turn on **Transaction History**.
-If the preview controls are unavailable, this feature cannot be enabled from Settings in that build.
+Transaction History is currently a preview feature. Feature Preview can only be
+turned on in a development build with developer mode enabled. You cannot enable
+the preview from Settings in a standard release build.
 
-On the main wallet page, select **Show transaction history** below the wallet action
-buttons to open **Recent Activity**. Select **View All** to see transaction dates,
-types, amounts, net fees, confirmations, and transaction IDs.
+If your build has Transaction History enabled, select **Show transaction history**
+below the action buttons on the main wallet page to open **Recent Activity**.
+Select **View All** to see transaction dates, types, amounts, net fees,
+confirmations, and transaction IDs.
 
 Select **Download** in the history controls to save a CSV of the wallet's full
 available history, not just the rows currently shown. The button is disabled
