@@ -267,7 +267,18 @@ After that, Jam will automatically "switch" too.
 
 ### How can I see the transaction history?
 
-Jam displays the transaction history of a wallet on the main wallet page.
+Transaction History is currently a preview feature. Feature Preview can only be
+turned on in a development build with developer mode enabled. You cannot enable
+the preview from Settings in a standard release build.
+
+If your build has Transaction History enabled, select **Show transaction history**
+below the action buttons on the main wallet page to open **Recent Activity**.
+Select **View All** to see transaction dates, types, amounts, net fees,
+confirmations, and transaction IDs.
+
+Select **Download** in the history controls to save a CSV of the wallet's full
+available history, not just the rows currently shown. The button is disabled
+while history is loading or if there are no transactions to export.
 
 Keep in mind that the history of an [imported wallet](#can-i-use-my-wallet-from-the-old-joinmarket-backend)
 only contains what can be found on-chain: labels and the records of previous
