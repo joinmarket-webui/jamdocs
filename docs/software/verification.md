@@ -11,7 +11,7 @@ All [releases] are signed by one of the Jam [contributors]. As of this writing (
 To verify a specific release, import the key
 
 ```
-curl https://raw.githubusercontent.com/joinmarket-webui/jam-docker/refs/heads/master/standalone/pubkeys/tbk.asc | gpg --import
+curl https://raw.githubusercontent.com/joinmarket-webui/jam-docker/refs/heads/master/standalone-ng/pubkeys/tbk.asc | gpg --import
 ```
 
 and [verify the git tag][verify-tag] of your local copy:
@@ -75,5 +75,5 @@ Primary key fingerprint: 8198 A185 30A5 22A0 9561  2439 89C4 A25E 69A5 DE7F
 [releases]: https://github.com/joinmarket-webui/jam/releases
 [contributors]: https://github.com/joinmarket-webui/jam/graphs/contributors
 [now]: https://www.blockstream.info/block-height/863123
-[tbk]: https://raw.githubusercontent.com/joinmarket-webui/jam-docker/refs/heads/master/standalone/pubkeys/tbk.asc
+[tbk]: https://raw.githubusercontent.com/joinmarket-webui/jam-docker/refs/heads/master/standalone-ng/pubkeys/tbk.asc
 [gigi]: https://dergigi.com/pgp/
