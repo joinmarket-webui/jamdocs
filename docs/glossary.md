@@ -7,7 +7,7 @@ This glossary explains some of the concepts and terms used in Jam.
 
 ---
 
-<center>
+<div style="text-align: center" markdown>
 [
 [A](#a) ·
 [B](#b) ·
@@ -36,7 +36,7 @@ X ·
 Y ·
 Z
 ]
-</center>
+</div>
 
 ---
 
