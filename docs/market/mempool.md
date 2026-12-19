@@ -81,4 +81,4 @@ There are also great visualisations that help you understand what's going on,
 
 [mempool.space]: https://mempool.space
 [mempool.observer]: https://mempool.observer/monitor/
-[bitfeed]: https://bits.monospace.live/
+[bitfeed]: https://bitfeed.live/

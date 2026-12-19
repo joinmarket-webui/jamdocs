@@ -68,13 +68,13 @@ Jam can be installed directly from the [MyNode](https://mynodebtc.com/) Marketpl
 Jam can be installed directly from the [Start9](https://start9.com/) Marketplace:
 
 - Open the interface on EmbassyOS <br/> (type your personalized embassy address similar to `embassy-example-example.local` in your browser)
-- Find "Jam" in the Start9 [Marketplace](https://marketplace.start9.com/marketplace/jam)
+- Find "Jam" in the Start9 [Marketplace](https://marketplace.start9.com/)
 - Click install
 - Done!
 
 ### ...with RaspiBolt
 
-See the RaspiBolt [guide](https://raspibolt.org/guide/bonus/bitcoin/Jam.html) for detailed instructions.
+See the RaspiBolt [guide](https://raspibolt.org/docs/bonus/bitcoin/Jam/) for detailed instructions.
 
 ---
 

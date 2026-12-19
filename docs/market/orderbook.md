@@ -19,6 +19,6 @@ Jam via the "Show orderbook" button on the [Earn][earn] screen.
 There are also public order books that you can inspect, in case you do not have
 access to your own node:
 
-[:octicons-arrow-right-24: nixbitcoin.org/orderbook][nixbitcoin]
+[:octicons-arrow-right-24: joinmarket-ng.sgn.space][jmng-orderbook]
 
-[nixbitcoin]: https://nixbitcoin.org/orderbook/
+[jmng-orderbook]: https://joinmarket-ng.sgn.space/
