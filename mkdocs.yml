@@ -2,6 +2,13 @@ site_name: Jam Docs
 copyright: Except where otherwise noted, content on this site is licensed under the GNU FDL.
 repo_url: https://github.com/joinmarket-webui/jamdocs
 repo_name: joinmarket-webui/jamdocs
+
+validation:
+  links:
+    absolute_links: warn
+    unrecognized_links: warn
+    anchors: warn
+
 theme:
   name: material
   logo: assets/logo.png

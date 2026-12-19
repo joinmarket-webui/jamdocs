@@ -83,7 +83,7 @@ translate Jam into multiple languages, [join the translation team][translations]
 Since all development happens out in the open and there are no gatekeepers,
 getting involved is as easy as showing up.
 
-This is a [free and open-source](/software/license) software project and we love
+This is a [free and open-source](software/license.md) software project and we love
 receiving pull-requests, bug reports, ideas, and feedback from everyone. See the
 [CONTRIBUTING.md][contrib] file on GitHub for more details on how to get started
 participating in this project.

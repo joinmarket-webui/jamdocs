@@ -11,7 +11,7 @@ Once the scheduler is active you will see a green indicator light, which means
 that the scheduler service is running. The service will [take][taker] any
 matching offer automatically.
 
-[taker]: /glossary/#taker
+[taker]: ../glossary.md#taker
 
 ![](../assets/interface/jam-running.png#only-dark)
 

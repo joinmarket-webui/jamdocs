@@ -26,7 +26,7 @@ The easiest way to install Jam is to install it as a package.
     software you are running. And, if possible, [verify the Jam
     installation][verification] yourself.
 
-[verification]: /software/verification
+[verification]: verification.md
 
 ### ...with Umbrel
 
@@ -381,4 +381,4 @@ sudo journalctl -fu jm-orderbook-watcher.service -o cat --priority=debug
 sudo journalctl -fu jam.service -o cat --priority=debug
 ```
 
-[cheatsheet]: /interface/00-cheatsheet
+[cheatsheet]: ../interface/00-cheatsheet.md

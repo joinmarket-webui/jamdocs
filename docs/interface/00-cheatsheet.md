@@ -18,9 +18,9 @@ Jam, e.g. to move all your funds to cold storage or to use them to open
 lightning channels. If you want to pay others for goods and services, use
 [send][send].
 
-[utxo]: /glossary/#utxo
-[maker]: /glossary/#maker
-[taker]: /glossary/#taker
+[utxo]: ../glossary.md#utxo
+[maker]: ../glossary.md#maker
+[taker]: ../glossary.md#taker
 
 ## First Use
 
@@ -68,6 +68,6 @@ on market conditions.
 
 [:octicons-arrow-right-24: Fees][fees]
 
-[motivation]: /philosophy/00-motivation
-[fundamentals]: /privacy/01-fundamentals
-[fees]: /market/fees
+[motivation]: ../philosophy/00-motivation.md
+[fundamentals]: ../privacy/01-fundamentals.md
+[fees]: ../market/fees.md

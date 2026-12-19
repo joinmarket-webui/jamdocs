@@ -64,5 +64,5 @@ no single point of failure.
 
 [:octicons-arrow-right-24: JoinMarket][joinmarket]
 
-[joinmarket]: /philosophy/03-joinmarket
+[joinmarket]: 03-joinmarket.md
 [announcement]: https://satoshi.nakamotoinstitute.org/posts/p2pfoundation/1/

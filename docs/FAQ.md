@@ -117,7 +117,7 @@ This does not require Jam to be open, as the unlocked wallet stays active after 
 
 The rest of your setup needs to keep running and be online.
 
-This applies to both as a [_taker_](/glossary/#taker) (Send/Sweep) and as a [_maker_](/glossary/#maker) (Earn).
+This applies to both as a [_taker_](glossary.md#taker) (Send/Sweep) and as a [_maker_](glossary.md#maker) (Earn).
 
 ### Something else is/seems stuck; what can I do?
 
@@ -146,7 +146,7 @@ subdirectory per service: `jmwalletd`, `obwatcher` and `tor`. See the
 e.g. `tail -n 200 -f /var/log/jam-ng/jmwalletd/current`
 
 If you run JoinMarket NG natively as a system service, use `journalctl`
-(see [installation](/software/installation/#tail-the-logs-of-the-services)).
+(see [installation](software/installation.md#tail-the-logs-of-the-services)).
 
 e.g. `sudo journalctl -fu jmwalletd.service`
 
@@ -158,7 +158,7 @@ JoinMarket NG [logging configuration][jm-logging].
 ### How to resolve "No connection to gateway"?
 
 This can have several reasons and basically means that the UI cannot reach the backend service.
-Depending on your [installation](/software/installation/) (native setup, docker images,
+Depending on your [installation](software/installation.md) (native setup, docker images,
 local/remote hosts, etc.), there are a number of things you should verify.
 
 Please make sure that:
@@ -182,7 +182,7 @@ curl --insecure https://127.0.0.1:28183/api/v1/session
 
 - If all the above fails, try restarting every service or do a complete node reboot.
 
-- As a last resort, seek help in the [support channel](/contribute/#say-hello).
+- As a last resort, seek help in the [support channel](contribute.md#say-hello).
 
 ### Why is my offer not shown in the orderbook?
 

@@ -152,7 +152,7 @@ can only be deciphered by said merchant or customer. An eavesdropper is left
 with multiple interpretations of the transaction, each equally likely. Such a
 transaction is called a “[PayJoin][payjoin].”
 
-[payjoin]: /glossary/#payjoin
+[payjoin]: ../glossary.md#payjoin
 
 Even if only a small percentage of transactions are PayJoin transactions, the
 privacy of all participants in the network is increased substantially.
@@ -181,7 +181,7 @@ internet.
 
 [:octicons-arrow-right-24: Best Practices][best-practices]
 
-[best-practices]: /privacy/02-best-practices
+[best-practices]: 02-best-practices.md
 
 [https]: https://dergigi.com/https
 [percent]: https://transparencyreport.google.com/https/overview?hl=en

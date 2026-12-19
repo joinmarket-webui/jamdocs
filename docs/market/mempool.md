@@ -23,7 +23,7 @@ included is high. If it is low, the chance of inclusion is lower.
 
 [:octicons-arrow-right-24: Paying Mining Fees][fees]
 
-[fees]: /market/fees/#paying-mining-fees
+[fees]: fees.md#paying-mining-fees
 
 ## Mempool and Transaction Fees
 

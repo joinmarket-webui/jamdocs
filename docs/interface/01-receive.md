@@ -22,8 +22,8 @@ To receive to a specific jar, open 'Receive options' and select it under
 Once you have funded your wallet, you can use the 'Send' tab to do
 a collaborative transaction.
 
-[jars]: /glossary/#jar
-[address]: /glossary/#address
+[jars]: ../glossary.md#jar
+[address]: ../glossary.md#address
 
 [:octicons-arrow-right-24: Send][send]
 

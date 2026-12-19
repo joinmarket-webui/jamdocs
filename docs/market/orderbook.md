@@ -12,7 +12,7 @@ Jam will set up a service that allows you to watch the order book on your node.
 This removes the trust in a third party. You can view the order book directly in
 Jam via the "Show orderbook" button on the [Earn][earn] screen.
 
-[earn]: /interface/03-earn
+[earn]: ../interface/03-earn.md
 
 ![](../assets/orderbook.png)
 

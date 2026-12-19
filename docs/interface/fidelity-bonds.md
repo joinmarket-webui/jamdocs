@@ -6,7 +6,7 @@ creation of fraudulent identities.
 
 [:octicons-arrow-right-24: Glossary: Fidelity Bond][glossary]
 
-[glossary]: /glossary/#fidelity-bond
+[glossary]: ../glossary.md#fidelity-bond
 
 !!! warning
     It is impossible to move or spend funds that are locked in a fidelity bond
@@ -26,11 +26,11 @@ After that, you will be asked to review the bond configuration. If everything
 looks right, you can create the fidelity bond which will [time-lock your
 funds][timelock] for the set duration.
 
-[earn]: /interface/03-earn/
-[jar]: /glossary/#jar
-[timelock]: /glossary/#timelock
-[maker]: /glossary/#maker
-[taker]: /glossary/#taker
+[earn]: 03-earn.md
+[jar]: ../glossary.md#jar
+[timelock]: ../glossary.md#timelock
+[maker]: ../glossary.md#maker
+[taker]: ../glossary.md#taker
 
 ---
 
@@ -85,5 +85,5 @@ Then specify the expiration date of the new/renewed bond.
 
 [:octicons-arrow-right-24: Earn][send]
 
-[orderbook]: /market/orderbook
+[orderbook]: ../market/orderbook.md
 [send]: 03-earn.md

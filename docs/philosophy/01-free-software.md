@@ -37,5 +37,5 @@ software—free as in freedom. There are no masters, only peers.
 
 [gnu]: https://www.gnu.org/philosophy/free-sw.html
 [gnu-why]: https://www.gnu.org/philosophy/free-software-even-more-important.html
-[license]: /software/license
-[bitcoin]: /philosophy/02-bitcoin
+[license]: ../software/license.md
+[bitcoin]: 02-bitcoin.md
