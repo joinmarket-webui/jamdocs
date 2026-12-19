@@ -60,8 +60,8 @@ historically, a bit difficult to set up and use. We hope that the efforts around
 
 [:octicons-arrow-right-24: Installation][installation]
 
-[free-software]: /philosophy/01-free-software
-[installation]: /software/installation
+[free-software]: 01-free-software.md
+[installation]: ../software/installation.md
 [maker]: ../glossary.md#maker
 [glossary]: ../glossary.md
 [jmng]: https://github.com/joinmarket-ng/joinmarket-ng

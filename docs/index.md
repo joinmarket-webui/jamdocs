@@ -72,7 +72,7 @@ look at the FAQ to get answers to frequently asked questions.
 
 [:octicons-arrow-right-24: Telegram Group][tgJam]
 
-[faq]: FAQ
+[faq]: FAQ.md
 [tgJam]: https://t.me/JoinMarketWebUI
 [mxJam]: https://matrix.to/#/%23jam:bitcoin.kyoto
 [ghJam]: https://github.com/joinmarket-webui/jam/issues

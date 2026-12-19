@@ -7,7 +7,7 @@ This glossary explains some of the concepts and terms used in Jam.
 
 ---
 
-<center>
+<div style="text-align: center" markdown>
 [
 [A](#a) ·
 [B](#b) ·
@@ -36,7 +36,7 @@ X ·
 Y ·
 Z
 ]
-</center>
+</div>
 
 ---
 
@@ -279,7 +279,7 @@ Names*[^true-names] of participants.
 
 [^true-names]: Vernor Vinge, 1981, [True Names](https://bitcoin-resources.com/books/true-names)
 
-You can use the [sweep](/interface/04-sweep) functionality to avoid doxxic
+You can use the [sweep](interface/04-sweep.md) functionality to avoid doxxic
 change in Jam.
 
 ## E
@@ -311,7 +311,7 @@ such a transaction allows you to gain privacy by "hiding in the crowd."
 Jam defaults to collaborative transactions when [sending][send] and
 [sweeping][sweep], creating equal-output CoinJoins.
 
-[send]: /interface/02-send
+[send]: interface/02-send.md
 
 ## F
 ### Fidelity Bond
@@ -346,9 +346,9 @@ your chance of being chosen as a [market maker](#maker) drastically.
 [se-fb]: https://bitcoin.stackexchange.com/a/106189/93857
 [jm-fb]: https://github.com/joinmarket-ng/joinmarket-ng/blob/main/docs/fidelity-bond-operations.md
 [jm-fb-math]: https://gist.github.com/chris-belcher/87ebbcbb639686057a389acb9ab3e25b
-[jam-fb]: /interface/fidelity-bonds/
-[maker]: /glossary/#maker
-[taker]: /glossary/#taker
+[jam-fb]: interface/fidelity-bonds.md
+[maker]: #maker
+[taker]: #taker
 
 ## J
 ### Jam
@@ -400,7 +400,7 @@ held by each node, that are not yet confirmed in the [timechain](#timechain).
 
 [:octicons-arrow-right-24: Mempool][mempool]
 
-[mempool]: /market/mempool/
+[mempool]: market/mempool.md
 
 ## O
 ### Offchain

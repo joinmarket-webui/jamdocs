@@ -7,8 +7,8 @@ Jam defaults to
 [collaborative transactions][ct] when sending, which enhances your privacy and
 security.
 
-[ct]: /glossary/#collaborative-transaction
-[jars]: /glossary/#jar
+[ct]: ../glossary.md#collaborative-transaction
+[jars]: ../glossary.md#jar
 
 ![](../assets/interface/send.png#only-dark)
 
@@ -68,7 +68,7 @@ Open the _Sending options_ dropdown to configure the transaction:
 The higher the
 number of collaborators, the larger your [anonymity set][anonset], but this will come with higher fees.
 
-[anonset]: /glossary/#anonymity-set
+[anonset]: ../glossary.md#anonymity-set
 
 ![](../assets/interface/send-sending-options.png#only-dark)
 

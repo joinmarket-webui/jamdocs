@@ -23,7 +23,7 @@ included is high. If it is low, the chance of inclusion is lower.
 
 [:octicons-arrow-right-24: Paying Mining Fees][fees]
 
-[fees]: /market/fees/#paying-mining-fees
+[fees]: fees.md#paying-mining-fees
 
 ## Mempool and Transaction Fees
 
@@ -81,4 +81,4 @@ There are also great visualisations that help you understand what's going on,
 
 [mempool.space]: https://mempool.space
 [mempool.observer]: https://mempool.observer/monitor/
-[bitfeed]: https://bits.monospace.live/
+[bitfeed]: https://bitfeed.live/

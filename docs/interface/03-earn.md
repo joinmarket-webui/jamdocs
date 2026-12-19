@@ -5,8 +5,8 @@ participants. You will be acting as a [market maker][maker]. Creating a
 [fidelity bond][bond] is recommended.
 In Jam, takers pay 100% of the mining fees: as a market maker, you will not pay anything. Just profit!
 
-[sats]: /glossary/#sats
-[bond]: /glossary/#fidelity-bond
+[sats]: ../glossary.md#sats
+[bond]: ../glossary.md#fidelity-bond
 
 ![](../assets/interface/earn.png#only-dark)
 
@@ -92,9 +92,9 @@ Once you are done earning, you can sweep all funds to an external wallet.
 [:octicons-arrow-right-24: Sweep][sweep]
 
 [fb]: fidelity-bonds.md
-[sybil]: /glossary/#sybil-attack
-[taker]: /glossary/#taker
-[maker]: /glossary/#maker
+[sybil]: ../glossary.md#sybil-attack
+[taker]: ../glossary.md#taker
+[maker]: ../glossary.md#maker
 [settings]: settings.md
 [orderbook]: ../market/orderbook.md
 [sweep]: 04-sweep.md

@@ -72,7 +72,7 @@ aware of the trade­offs and follow best practices as they evolve.[^fn1]
 
 [:octicons-arrow-right-24: Free Software][free-software]
 
-[free-software]: /philosophy/01-free-software
+[free-software]: 01-free-software.md
 
 [^fn1]: Some parts of the above are based on "[Bitcoin Privacy: Best
 Practices](https://dergigi.com/2021/03/14/bitcoin-privacy-best-practices/),
@@ -101,7 +101,7 @@ sellers, which removes the central coordinator from the equation.
 
 [:octicons-arrow-right-24: JoinMarket][joinmarket]
 
-[joinmarket]: /philosophy/03-joinmarket
+[joinmarket]: 03-joinmarket.md
 
 ## Tech Fundamentals
 

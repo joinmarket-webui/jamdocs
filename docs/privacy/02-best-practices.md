@@ -39,7 +39,7 @@ both the sender and the receiver. It should be avoided at all costs.
 
 [:octicons-arrow-right-24: Address Reuse][reuse]
 
-[reuse]: /glossary/#address-reuse
+[reuse]: ../glossary.md#address-reuse
 
 ## Minimize exposure to KYC
 
@@ -103,7 +103,7 @@ or at least use a VPN.
 
 [:octicons-arrow-right-24: Mempool Instances][mempool]
 
-[mempool]: /market/mempool/#mempool-instances
+[mempool]: ../market/mempool.md#mempool-instances
 
 ## CoinJoin early and often
 
@@ -112,15 +112,15 @@ collab­o­ra­tive CoinJoin trans­ac­tions will ensure that your privacy is
 protected going forward. While CoinJoin trans­ac­tions are nuanced,
 user-friendly software exists to help you create and automate these kinds of
 trans­ac­tions. For example, there is JoinMarket, which, thanks to projects like
-[JoininBox](https://github.com/openoms/joininbox) and [Jam](/), can be set up
+[JoininBox](https://github.com/openoms/joininbox) and [Jam](../index.md), can be set up
 quite easily on your own node.
 
 [:octicons-arrow-right-24: Getting Started with Jam][getting-started]
 
 [:octicons-arrow-right-24: Installation][installation]
 
-[getting-started]: /
-[installation]: /software/installation/
+[getting-started]: ../index.md
+[installation]: ../software/installation.md
 
 
 ---

@@ -4,7 +4,7 @@ Both Jam and JoinMarket NG are released under free and open-source software lice
 
 [:octicons-arrow-right-24: Philosophy: Free Software][free-software]
 
-[free-software]: /philosophy/01-free-software
+[free-software]: ../philosophy/01-free-software.md
 
 ## Jam
 

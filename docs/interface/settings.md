@@ -13,7 +13,7 @@ Access the settings by clicking on the gear icon (:octicons-gear-24:) in the top
 - Switch between light & dark theme
 - Set interface language (Your language is missing? [Contribute!][translate])
 
-[translate]: /contribute/#text
+[translate]: ../contribute.md#text
 
 
 ## Market

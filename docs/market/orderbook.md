@@ -12,13 +12,13 @@ Jam will set up a service that allows you to watch the order book on your node.
 This removes the trust in a third party. You can view the order book directly in
 Jam via the "Show orderbook" button on the [Earn][earn] screen.
 
-[earn]: /interface/03-earn
+[earn]: ../interface/03-earn.md
 
 ![](../assets/orderbook.png)
 
 There are also public order books that you can inspect, in case you do not have
 access to your own node:
 
-[:octicons-arrow-right-24: nixbitcoin.org/orderbook][nixbitcoin]
+[:octicons-arrow-right-24: joinmarket-ng.sgn.space][jmng-orderbook]
 
-[nixbitcoin]: https://nixbitcoin.org/orderbook/
+[jmng-orderbook]: https://joinmarket-ng.sgn.space/

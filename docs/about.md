@@ -45,9 +45,9 @@ and shouldn't be taken too seriously. However, it works on multiple levels
 (*Let's jam the signal!*) and "cooking jam" is also a fun metaphor  for mixing
 something in a tasty way (and putting it in [jars][glossary]).
 
-<center>
+<div style="text-align: center" markdown>
 ![](assets/spaceballs.gif)
-</center>
+</div>
 
 [name]: https://github.com/joinmarket-webui/jam/issues/22#issuecomment-1024654436
 

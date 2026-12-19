@@ -15,9 +15,9 @@ Of course, you can offer liquidity yourself via the [Earn][earn] functionality, 
 
 [:octicons-arrow-right-24: Earn][earn]
 
-[maker]: /glossary/#maker
-[mempool]: /glossary/#mempool
-[earn]: /interface/03-earn
+[maker]: ../glossary.md#maker
+[mempool]: ../glossary.md#mempool
+[earn]: ../interface/03-earn.md
 
 ## Paying Maker Fees
 
@@ -31,18 +31,18 @@ How much you will pay in maker fees depends on the fee market of the current off
 
 [:octicons-arrow-right-24: Orderbook][orderbook]
 
-[orderbook]: /market/orderbook
+[orderbook]: orderbook.md
 
-[sweep]: /interface/04-sweep
-[send]: /interface/02-send
-[taker]: /glossary/#taker
+[sweep]: ../interface/04-sweep.md
+[send]: ../interface/02-send.md
+[taker]: ../glossary.md#taker
 
 ## Paying Mining Fees
 
 Just like all users of [onchain][onchain] bitcoin, you will have to pay
 transaction fees to miners.
 
-[onchain]: /glossary/#onchain
+[onchain]: ../glossary.md#onchain
 
 Note that collaborative transactions are larger, in terms of bytes, than
 "regular" bitcoin transactions. Since the cost of an onchain transaction is
@@ -54,9 +54,9 @@ transaction is more expensive than a [simple spend][ss].
 
 [:octicons-arrow-right-24: Mempool][mempool]
 
-[mempool]: /market/mempool
-[ss]: /privacy/01-fundamentals/#bitcoin-transaction-types
-[faq-fees]: /FAQ/#how-high-are-the-fees-that-i-do-have-to-pay
+[mempool]: mempool.md
+[ss]: ../privacy/01-fundamentals.md#bitcoin-transaction-types
+[faq-fees]: ../FAQ.md#how-high-are-the-fees-that-i-do-have-to-pay
 
 ## Earning Maker Fees
 
@@ -73,7 +73,7 @@ you will earn zero sats.
 
 [:octicons-arrow-right-24: Orderbook][orderbook]
 
-[faq-earn]: /FAQ/#how-much-can-i-earn
+[faq-earn]: ../FAQ.md#how-much-can-i-earn
 
 ## Fee Conversion
 
@@ -82,7 +82,7 @@ All fees are denominated in [sats][sats]. Use one of the tools below to convert 
 - [Sats converter](https://bitcoiner.guide/convert/)
 - [mempool.space converter](https://mempool.space/tools/calculator)
 
-[sats]: /glossary/#sats
+[sats]: ../glossary.md#sats
 
 ---
 
