@@ -115,7 +115,7 @@ out-of-the-box.
 
 If you are connecting to a remote Bitcoin Core node, run:
 ```sh
-docker run --rm -it \
+docker run --rm --interactive --tty \
         --env BITCOIN__RPC_URL="http://IP_OF_HOST_RUNNING_BITCOIN_CORE:RPC_PORT_OF_BITCOIN_CORE" \
         --env BITCOIN__RPC_USER="BTC_RPC_USERNAME" \
         --env BITCOIN__RPC_PASSWORD="****************" \
@@ -138,7 +138,7 @@ Make sure to replace the above dummy values for IP, port, RPC username, and RPC
 password with values appropriate to your setup. For example:
 
 ```sh
-docker run --rm -it \
+docker run --rm --interactive --tty \
         --env BITCOIN__RPC_URL="http://192.168.1.1:8332" \
         --env BITCOIN__RPC_USER="bitcoin" \
         --env BITCOIN__RPC_PASSWORD="n5a___YOUR_RPC_PASSWORD___yNA" \
@@ -218,7 +218,7 @@ The docker container uses the host network, so it can reach the services bound
 to `127.0.0.1`:
 
 ```sh
-docker run --rm -it \
+docker run --rm --interactive --tty \
         --network host \
         --env JAM_JMWALLETD_HOST="localhost" \
         --env JAM_JMWALLETD_API_PORT="28183" \
@@ -255,7 +255,7 @@ but before starting Jam (either directly or with docker), create a ssh tunnel
 to the remote host.
 
 ```sh
-ssh yourhost.local -v -o GatewayPorts=true -N \
+ssh yourhost.local -v -N \
   -L 28183:127.0.0.1:28183 -L 8000:127.0.0.1:8000
 ```
 
@@ -376,9 +376,9 @@ systemctl is-enabled jam.service
 #### Tail the logs of the services
 It can be helpful as well to get the logs in realtime for each of the services. These commands will achieve that:
 ```sh
-sudo journalctl -fu jmwalletd.service -o cat --priority=debug
-sudo journalctl -fu jm-orderbook-watcher.service -o cat --priority=debug
-sudo journalctl -fu jam.service -o cat --priority=debug
+sudo journalctl --follow --unit jmwalletd.service --output cat --priority=debug
+sudo journalctl --follow --unit jm-orderbook-watcher.service --output cat --priority=debug
+sudo journalctl --follow --unit jam.service --output cat --priority=debug
 ```
 
 [cheatsheet]: ../interface/00-cheatsheet.md

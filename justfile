@@ -30,12 +30,12 @@ venv:
 # install mkdocs and dependencies into the local virtualenv
 [group("mkdocs")]
 install: venv
-    {{venv_bin}}/pip install -r requirements.txt
+    {{venv_bin}}/pip install --requirement requirements.txt
 
 # upgrade mkdocs and dependencies and re-pin them in requirements.txt
 [group("mkdocs")]
 update: venv
-    {{venv_bin}}/pip install -U mkdocs mkdocs-material && {{venv_bin}}/pip freeze | grep -E "^mkdocs(-material)?==" > requirements.txt
+    {{venv_bin}}/pip install --upgrade mkdocs mkdocs-material && {{venv_bin}}/pip freeze | grep --extended-regexp "^mkdocs(-material)?==" > requirements.txt
 
 # serve the docs locally with live reload
 [group("mkdocs")]

@@ -143,12 +143,12 @@ files inside the container in directory `/var/log/jam-ng/`, with one
 subdirectory per service: `jmwalletd`, `obwatcher` and `tor`. See the
 `jmwalletd` logs for problems with Jam.
 
-e.g. `tail -n 200 -f /var/log/jam-ng/jmwalletd/current`
+e.g. `tail --lines 200 --follow /var/log/jam-ng/jmwalletd/current`
 
 If you run JoinMarket NG natively as a system service, use `journalctl`
 (see [installation](software/installation.md#tail-the-logs-of-the-services)).
 
-e.g. `sudo journalctl -fu jmwalletd.service`
+e.g. `sudo journalctl --follow --unit jmwalletd.service`
 
 To get more detailed logs, increase the log level as described in the
 JoinMarket NG [logging configuration][jm-logging].
@@ -206,8 +206,7 @@ different, incompatible format. Do not copy or rename it to make it appear
 compatible.
 
 Instead, [import the wallet](#can-i-import-an-existing-wallet) with its
-recovery phrase (seed) and its BIP39 passphrase (called "mnemonic extension" in
-the old backend), if it has one.
+recovery phrase (seed).
 
 !!! warning
     Stop the old backend before importing. Do not operate the old and the
