@@ -7,7 +7,9 @@ a block. The higher the fee you are willing to pay, the higher the likelihood
 that your transaction will be included quickly.
 
 In JoinMarket, you pay fees to [market makers][maker] in order to use their
-liquidity to both of your advantage. However because the market maker gets the fee as he is waiting around and providing the liquidity.
+liquidity. Both of you benefit from the collaborative transaction, but only you
+pay: the market maker earns the fee for waiting around and providing the
+liquidity.
 
 Consequently, when you are sending a collaborative transaction in Jam—or when you are using the scheduler to do multiple transactions—you have to pay fees to miners and makers. How high these fees are depends on market and [mempool][mempool] conditions.
 
@@ -61,7 +63,7 @@ transaction is more expensive than a [simple spend][ss].
 ## Earning Maker Fees
 
 As mentioned above, you can use the [Earn][earn] tab to earn maker fees
-yourself. Simply choose an offer type, select how many fees you would like to earn, and press "Start Earning!".
+yourself. Simply choose an offer type, select how many fees you would like to earn, and press "Start".
 
 Make sure to check the [orderbook][orderbook] to compare your offer with current
 market rates. If your offer isn't competitive, it's likely nobody will take it and thus

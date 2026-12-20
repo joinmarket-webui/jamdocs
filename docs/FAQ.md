@@ -155,9 +155,10 @@ JoinMarket NG [logging configuration][jm-logging].
 
 [jm-logging]: https://github.com/joinmarket-ng/joinmarket-ng/blob/main/docs/technical/configuration.md#logging
 
-### How to resolve "No connection to gateway"?
+### How to resolve connection problems with the backend? { #how-to-resolve-no-connection-to-gateway }
 
-This can have several reasons and basically means that the UI cannot reach the backend service.
+If Jam shows "Loading wallets failed." (or "No connection to backend" in older
+versions), the UI cannot reach the backend service. This can have several reasons.
 Depending on your [installation](software/installation.md) (native setup, docker images,
 local/remote hosts, etc.), there are a number of things you should verify.
 

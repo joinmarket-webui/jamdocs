@@ -13,11 +13,12 @@ ago:
 
 [maxwell]: https://bitcointalk.org/?topic=279249
 
-> “Your inlaws can see that you're buying birth control that deprives them of
-> grandchildren, your employer learns about the non-profits you support with money
-> from your paycheck, and thieves see your latest purchases and how wealthy you
-> are which helps them target and scam you. Poor privacy in Bitcoin can be a major
-> practical disadvantage for both individuals and businesses.”
+> “Traditional banking provides a fair amount of privacy by default. Your inlaws
+> don't see that you're buying birth control that deprives them of grand
+> children, your employer doesn't learn about the non-profits you support with
+> money from your paycheck, and thieves don't see your latest purchases or how
+> wealthy you are to help them target and scam you. Poor privacy in Bitcoin can
+> be a major practical disadvantage for both individuals and businesses.”
 
 To understand why this is, we have to understand how Bitcoin operates. This,
 however, turns out to be very difficult. To understand one part, one needs to

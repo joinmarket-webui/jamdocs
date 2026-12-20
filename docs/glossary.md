@@ -47,11 +47,12 @@ Z
 A bitcoin address—also called bitcoin invoice address[^bip179]—is a string of
 characters that you send to someone else to receive funds.
 
-There are currently three invoice address formats in use:
+There are currently four invoice address formats in use:
 
 - [P2PKH](#p2pkh) starting with `1`
 - [P2SH](#p2sh) starting with `3`
-- [Bech32](#bech32) starting with `bc1`
+- [Bech32](#bech32) starting with `bc1q`
+- [Bech32m](#bech32) starting with `bc1p`
 
 For more details please refer to the [Bitcoin Wiki][wiki-addr]. Jam defaults to
 Bech32 addresses.
@@ -114,9 +115,11 @@ multiple outputs.
 ### Bech32
 
 Bech32 is an [invoice address](#address) format. It was specified in [BIP
-173][bip173] and is used for both SegWit and Taproot addresses.
+173][bip173] and is used for SegWit version 0 addresses. Taproot addresses use
+Bech32m, a revised version of the format specified in [BIP 350][bip350].
 
 [bip173]: https://en.bitcoin.it/wiki/BIP_0173
+[bip350]: https://en.bitcoin.it/wiki/BIP_0350
 
 ### Blockchain
 
@@ -204,7 +207,8 @@ an appropriate amount of change goes back to the spender.
 
 Bitcoin works the same way. When sats change hands, the spender has to spend the
 whole [UTXO](#utxo). Bitcoin creates the appropriate amount of change
-automatically. Because all transactions are recorded transparently and publicly on the [timechain](#timechain),
+automatically. Because all transactions are recorded transparently and publicly
+on the [timechain](#timechain), anyone can see both the payment and the change.
 
 As of this writing,[^744811] a [simple spend](#simple-spend) is
 the most common transaction type, which describes the example given above: one
@@ -453,7 +457,7 @@ undetectability.
 
 [:octicons-arrow-right-24: Bitcoin Wiki: PayJoin][wiki-payjoin]
 
-[:octicons-arrow-right-24: Bitcoin Wiki: PayJoin Adoption][wiki-payjoin]
+[:octicons-arrow-right-24: Bitcoin Wiki: PayJoin Adoption][wiki-payjoin-adoption]
 
 [wiki-payjoin]: https://en.bitcoin.it/wiki/PayJoin
 [wiki-payjoin-adoption]: https://en.bitcoin.it/wiki/PayJoin_adoption
