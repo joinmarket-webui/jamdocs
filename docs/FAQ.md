@@ -138,12 +138,11 @@ it is always a good idea to inspect the log files for warning and error messages
 You can view the logs of the wallet daemon inside the app
 (See Settings > Show logs). This requires an unlocked wallet.
 
-If you run the `standalone-ng` docker image yourself, you can find all log
-files inside the container in directory `/var/log/jam-ng/`, with one
-subdirectory per service: `jmwalletd`, `obwatcher` and `tor`. See the
-`jmwalletd` logs for problems with Jam.
+If you run the `standalone-ng` docker image yourself, all services write to
+the container output, each line prefixed with its service name: `[jmwalletd]`,
+`[obwatcher]`, `[tor]` and `[nginx]`. See the `jmwalletd` logs for problems with Jam.
 
-e.g. `tail --lines 200 --follow /var/log/jam-ng/jmwalletd/current`
+e.g. `docker logs --tail 200 --follow <container> 2>&1 | grep '\[jmwalletd\]'`
 
 If you run JoinMarket NG natively as a system service, use `journalctl`
 (see [installation](software/installation.md#tail-the-logs-of-the-services)).
